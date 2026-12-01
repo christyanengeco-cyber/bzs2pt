@@ -102,13 +102,35 @@ export function extrairReferencia(
   }
   const h = /h=(\d+)(?::\d+)?(?:-(\d+))?/.exec(hash);
   const titulo = doc.querySelector("h1")?.textContent?.trim() ?? "";
+  // Mantém o número do parágrafo (§) no início, para o leitor se localizar.
+  const comNumero = (e: Element) => {
+    const n = e.querySelector(".parNum")?.getAttribute("data-pnum");
+    const t = limpo(e);
+    return n && t ? `${n} ${t}` : t;
+  };
   if (h) {
     const out: string[] = [];
     for (let n = +h[1]!; n <= +(h[2] ?? h[1]!); n++) {
       const e = doc.getElementById(`p${n}`);
-      if (e) out.push(limpo(e));
+      if (e) out.push(comNumero(e));
     }
-    return { titulo, paragrafos: out.filter(Boolean) };
+    if (out.some(Boolean)) return { titulo, paragrafos: out.filter(Boolean) };
+  }
+  // Sem hash (o redirecionamento pode perdê-lo): usa o "§§ 9-10" do rótulo.
+  const sec = /§+\s*([\d\s,\-–]+)/.exec(rotulo);
+  if (sec) {
+    const nums = new Set<number>();
+    for (const m of sec[1]!.matchAll(/(\d+)(?:\s*[-–]\s*(\d+))?/g)) {
+      const a = +m[1]!, b = m[2] ? +m[2] : a;
+      for (let n = a; n <= b && n < a + 30; n++) nums.add(n);
+    }
+    const out = Array.from(doc.querySelectorAll(".parNum[data-pnum]"))
+      .filter((x) => nums.has(Number(x.getAttribute("data-pnum"))))
+      .map((x) => x.closest("p"))
+      .filter((x): x is HTMLParagraphElement => !!x)
+      .map(comNumero)
+      .filter(Boolean);
+    if (out.length) return { titulo, paragrafos: out };
   }
   return { titulo, paragrafos: Array.from(doc.querySelectorAll("article p")).slice(0, 6).map(limpo).filter(Boolean) };
 }

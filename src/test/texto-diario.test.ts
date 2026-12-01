@@ -38,3 +38,10 @@ describe("texto diário", () => {
     expect(ref.paragrafos).toEqual(["Parágrafo três."]);
   });
 });
+describe("referência de estudo pelo rótulo §§", () => {
+  it("mostra os parágrafos 9 e 10 com número", () => {
+    const pag = `<html><body><h1>Estudo</h1><p id="p5"><span class="parNum" data-pnum="1"></span>Um.</p><p id="p17"><span class="parNum" data-pnum="9"><sup>9</sup></span> Nove.</p><p id="p18"><span class="parNum" data-pnum="10"></span>Dez.</p></body></html>`;
+    const ref = extrairReferencia(pag, "https://wol.jw.org/pt/wol/d/r5/lp-t/2024602", "w24.10 14 §§ 9-10");
+    expect(ref.paragrafos).toEqual(["9 Nove.", "10 Dez."]);
+  });
+});
