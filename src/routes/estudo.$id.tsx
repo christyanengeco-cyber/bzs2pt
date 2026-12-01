@@ -58,6 +58,7 @@ import {
 } from "@/lib/db";
 import { recuperarVideoSalvo } from "@/lib/recuperacao-video";
 import { ReferenceVideo } from "@/components/ReferenceVideo";
+import { TextoReferencia } from "@/components/TextoReferencia";
 
 export const Route = createFileRoute("/estudo/$id")({
   head: () => ({
@@ -1089,7 +1090,10 @@ function PainelReferencia({
                       }}
                       className={`mb-2 cursor-pointer rounded px-1 ${p.pergunta ? "text-sm text-section" : ""} ${ativoP ? "bg-accent/40" : ""} ${alvo ? "ring-1 ring-reference" : ""}`}
                     >
-                      {p.texto_portugues}
+                      {p.numero_paragrafo != null && (
+                        <span className="reference-number">{p.numero_paragrafo}</span>
+                      )}
+                      <TextoReferencia texto={p.texto_portugues} />
                     </p>
                   );
                 })}
@@ -1100,7 +1104,7 @@ function PainelReferencia({
                 {!dados.biblia && dados.titulo && <p className="mb-2 font-bold">{dados.titulo}</p>}
                 {dados.trechos.map((t, i) => (
                   <p key={i} className="mb-2">
-                    {t}
+                    <TextoReferencia texto={t} />
                   </p>
                 ))}
               </>

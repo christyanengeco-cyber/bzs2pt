@@ -540,11 +540,14 @@
 }
 /* Número de estudo: sobrescrito, fora do texto selecionável para não deslocar
    os offsets das marcações. */
-.publication-parnum {
-  margin-inline-end: 0.25em;
+.publication-parnum,
+.reference-number {
+  margin-inline-end: 0.3em;
   color: var(--muted-foreground);
-  font-size: 0.7em;
+  font-size: 0.68em;
+  font-weight: 500;
   vertical-align: super;
+  opacity: 0.68;
   user-select: none;
 }
 /* Quadro da Sentinela: fundo neutro e borda superior grossa, como o

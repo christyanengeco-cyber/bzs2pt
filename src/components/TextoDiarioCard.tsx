@@ -3,6 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { baixarPagina } from "@/lib/fetch-page.functions";
+import { TextoReferencia } from "@/components/TextoReferencia";
 import {
   EVENTO_PREF,
   extrairReferencia,
@@ -102,7 +103,7 @@ export function TextoDiarioCard() {
             <div className="h-24 animate-pulse rounded bg-muted" />
           ) : (
             <div className="space-y-3 leading-relaxed" style={{ fontSize: "calc(1rem * var(--escala-texto, 1))" }}>
-              {ref.paragrafos.map((p, i) => <p key={i}>{p}</p>)}
+              {ref.paragrafos.map((p, i) => <p key={i}><TextoReferencia texto={p} /></p>)}
             </div>
           )}
           {ref && (

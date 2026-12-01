@@ -32,6 +32,22 @@ describe("texto diário", () => {
     expect(ref.paragrafos[0]).not.toContain("Fiquem tristes");
   });
 
+  it("resume uma sequência contínua no título: Lucas 24:33-48", () => {
+    const versos = Array.from({ length: 16 }, (_, i) => {
+      const n = i + 33;
+      return `<span id="v42-24-${n}-1" class="v"><a class="vl">${n} </a>Texto ${n}.</span>`;
+    }).join("");
+    const pagina = `<html><head><title>Lucas 24 — BIBLIOTECA ON-LINE da Torre de Vigia</title></head><body>${versos}</body></html>`;
+    const ref = extrairReferencia(
+      pagina,
+      "https://wol.jw.org/pt/wol/b/r5/lp-t/nwtsty/42/24#v=42:24:33-42:24:48",
+    );
+    expect(ref.titulo).toBe("Lucas 24:33-48");
+    expect(ref.paragrafos).toHaveLength(16);
+    expect(ref.paragrafos[0]).toBe("33 Texto 33.");
+    expect(ref.paragrafos[15]).toBe("48 Texto 48.");
+  });
+
   it("mantém o recorte por parágrafo do hash #h=", () => {
     const pagina = `<html><body><h1>Estudo</h1><p id="p3">Parágrafo três.</p></body></html>`;
     const ref = extrairReferencia(pagina, "https://wol.jw.org/pt/wol/d/r5/lp-t/123#h=3:0-4:0");

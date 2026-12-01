@@ -84,7 +84,20 @@ export function extrairReferencia(
       })
       .filter(Boolean);
   const nomeLivro = doc.querySelector("title")?.textContent?.split(/\s+[|—]\s+/)[0]?.trim() ?? "";
-  const tituloVersos = (numeros: number[]) => `${nomeLivro}${nomeLivro ? ":" : ""}${numeros.join(",")}`;
+  const tituloVersos = (numeros: number[]) => {
+    // Sequências contínuas ficam compactas: 33,34,35…48 vira 33-48. Referências
+    // com lacunas continuam explícitas, por exemplo 2,4-6,9.
+    const ordenados = [...new Set(numeros)].sort((a, b) => a - b);
+    const partes: string[] = [];
+    for (let i = 0; i < ordenados.length; ) {
+      const inicio = ordenados[i]!;
+      let fim = inicio;
+      while (ordenados[i + 1] === fim + 1) fim = ordenados[++i]!;
+      partes.push(fim > inicio ? `${inicio}-${fim}` : String(inicio));
+      i++;
+    }
+    return `${nomeLivro}${nomeLivro ? ":" : ""}${partes.join(",")}`;
+  };
   const v = /v=(\d+):(\d+):(\d+)(?:-(\d+):(\d+):(\d+))?/.exec(hash);
   if (v) {
     const [l, c, ini] = [v[1]!, v[2]!, +v[3]!];

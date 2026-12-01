@@ -744,6 +744,11 @@ export async function buscarReferencia(href: string): Promise<ConteudoReferencia
   const hash = href.split("#")[1] ?? "";
   const numPar = hash.match(/^p(\d+)$/)?.[1];
   const biblia = /\/biblia\//i.test(href) || ids.length > 0;
+  const comNumero = (e: Element) => {
+    const n = e.querySelector(".parNum")?.getAttribute("data-pnum");
+    const t = textoVisivel(e);
+    return n && t ? `${n} ${t}` : t;
+  };
   if (ids.length) {
     const ini = ids[0]!,
       fim = ids[ids.length - 1]!;
@@ -765,10 +770,10 @@ export async function buscarReferencia(href: string): Promise<ConteudoReferencia
     alvo =
       doc.getElementById("p" + numPar) ??
       Array.from(root.querySelectorAll("p[data-pid]"))[Number(numPar) - 1];
-    if (alvo) return { titulo, trechos: [textoVisivel(alvo)], biblia: false };
+    if (alvo) return { titulo, trechos: [comNumero(alvo)], biblia: false };
   }
   const trechos = Array.from(root.querySelectorAll("p"))
-    .map((p) => textoVisivel(p))
+    .map(comNumero)
     .filter((t) => t.length > 2 && !LIXO.test(t))
     .slice(0, 12);
   if (!trechos.length) throw new Error("Não encontramos o conteúdo desta referência.");
